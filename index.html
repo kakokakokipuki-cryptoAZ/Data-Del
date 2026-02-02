@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>SYSTEM_CRITICAL_PROCESS</title>
+    <style>
+        body { background: #000; color: #fff; font-family: 'Consolas', 'Courier New', monospace; margin: 0; overflow: hidden; }
+        #cmd { padding: 20px; font-size: 1.2vw; line-height: 1.4; }
+        .red { color: #ff3333; }
+        .hidden { display: none; }
+        /* トロールであることを目立たないように明記（規約遵守） */
+        .disclaimer { position: fixed; bottom: 5px; right: 10px; color: #222; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <div id="cmd">
+        <p>> Microsoft Windows [Version 10.0.19045.3208]</p>
+        <p>> (c) Microsoft Corporation. All rights reserved.</p>
+        <p>&nbsp;</p>
+        <p id="line1">> task_init --force_all</p>
+        <p id="line2" class="hidden">> <span class="red">WARNING: INITIALIZING DRIVE_WIPE_PROTOCOL</span></p>
+        <p id="line3" class="hidden">> Deleting System Files from C:\Windows\System32...</p>
+        <div id="file-list" style="margin-left: 20px;"></div>
+        <p id="final" class="hidden" style="margin-top:20px; font-size: 2vw; font-weight: bold; color: yellow;">SYSTEM_HALTED: DRIVE_C_NOT_FOUND</p>
+    </div>
+    <div class="disclaimer">THIS IS A TROLL. NO FILES ARE ACTUALLY DELETED.</div>
+
+    <script>
+        const fileList = document.getElementById('file-list');
+        const fakeFiles = [
+            "kernel32.dll", "ntdll.dll", "hal.dll", "bootmgr", "winload.exe",
+            "drivers/etc/hosts", "User/Documents/Private_Key.txt",
+            "User/Photos/Family_Album.zip", "System_Registry_Backup", "explorer.exe"
+        ];
+
+        function start() {
+            setTimeout(() => document.getElementById('line2').classList.remove('hidden'), 1000);
+            setTimeout(() => document.getElementById('line3').classList.remove('hidden'), 2500);
+            
+            setTimeout(() => {
+                let i = 0;
+                const interval = setInterval(() => {
+                    const p = document.createElement('p');
+                    p.innerHTML = `<span style="color:red;">[DELETED]</span> C:/${fakeFiles[i % fakeFiles.length]}... (SUCCESS)`;
+                    fileList.prepend(p); // 最新の消去ログを上に出す
+                    i++;
+                    if (i > 30) {
+                        clearInterval(interval);
+                        document.getElementById('final').classList.remove('hidden');
+                    }
+                }, 150);
+            }, 3500);
+        }
+        start();
+    </script>
+</body>
+</html>
